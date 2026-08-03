@@ -1,3 +1,4 @@
+import { join } from 'path';
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -13,9 +14,16 @@ async function bootstrap() {
 
   app.connectMicroservice<MicroserviceOptions>(
     {
-      transport: Transport.NATS,
+      transport: Transport.GRPC,
       options: {
-        servers: [configService.get('NATS_SERVERS', { infer: true })!],
+        package: 'auth',
+        protoPath: join(__dirname, 'proto/auth.proto'),
+        url: configService.get('AUTH_GRPC_URL', { infer: true })!,
+        // @grpc/proto-loader por default pasa los campos a camelCase
+        // (access_token → accessToken); mantenemos snake_case tal cual
+        // está declarado en el .proto para que matchee con el resto del
+        // sistema (DTOs, respuesta REST del gateway al browser).
+        loader: { keepCase: true },
       },
     },
     { inheritAppConfig: true },

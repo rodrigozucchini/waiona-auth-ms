@@ -1,0 +1,97 @@
+syntax = "proto3";
+
+package auth;
+
+service AuthService {
+  rpc Register (RegisterRequest) returns (MessageResponse);
+  rpc Activate (ActivateRequest) returns (MessageResponse);
+  rpc Login (LoginRequest) returns (LoginResponse);
+  rpc Verify (VerifyRequest) returns (VerifyResponse);
+  rpc Refresh (RefreshRequest) returns (TokenPairResponse);
+  rpc Logout (RefreshRequest) returns (MessageResponse);
+  rpc ForgotPassword (ForgotPasswordRequest) returns (MessageResponse);
+  rpc ResetPassword (ResetPasswordRequest) returns (MessageResponse);
+  rpc ChangePassword (ChangePasswordRequest) returns (MessageResponse);
+  rpc LogoutAll (LogoutAllRequest) returns (MessageResponse);
+}
+
+message MessageResponse {
+  string message = 1;
+}
+
+message RegisterRequest {
+  string email = 1;
+  string password = 2;
+  string name = 3;
+  string lastName = 4;
+  optional string avatar = 5;
+}
+
+message ActivateRequest {
+  string token = 1;
+}
+
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message UserProfile {
+  int32 id = 1;
+  string name = 2;
+  string lastName = 3;
+  optional string avatar = 4;
+}
+
+message User {
+  int32 id = 1;
+  string email = 2;
+  bool isActive = 3;
+  optional string role = 4;
+  UserProfile profile = 5;
+  string createdAt = 6;
+  string updatedAt = 7;
+}
+
+message LoginResponse {
+  User user = 1;
+  string access_token = 2;
+  string refresh_token = 3;
+}
+
+message VerifyRequest {
+  string token = 1;
+}
+
+message VerifyResponse {
+  int32 sub = 1;
+  optional string role = 2;
+}
+
+message RefreshRequest {
+  string refresh_token = 1;
+}
+
+message TokenPairResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+}
+
+message ForgotPasswordRequest {
+  string email = 1;
+}
+
+message ResetPasswordRequest {
+  string token = 1;
+  string password = 2;
+}
+
+message ChangePasswordRequest {
+  int32 userId = 1;
+  string currentPassword = 2;
+  string newPassword = 3;
+}
+
+message LogoutAllRequest {
+  int32 userId = 1;
+}

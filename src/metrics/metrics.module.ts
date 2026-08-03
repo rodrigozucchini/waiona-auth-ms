@@ -11,13 +11,13 @@ import { MetricsInterceptor } from './metrics.interceptor';
   imports: [PrometheusModule.register()],
   providers: [
     makeCounterProvider({
-      name: 'nats_messages_total',
-      help: 'Total de mensajes NATS procesados por auth-ms',
+      name: 'grpc_messages_total',
+      help: 'Total de llamadas gRPC procesadas por auth-ms',
       labelNames: ['pattern', 'status'],
     }),
     makeHistogramProvider({
-      name: 'nats_message_duration_seconds',
-      help: 'Duración de procesamiento de mensajes NATS en segundos',
+      name: 'grpc_message_duration_seconds',
+      help: 'Duración de procesamiento de llamadas gRPC en segundos',
       labelNames: ['pattern'],
       buckets: [0.01, 0.05, 0.1, 0.3, 0.5, 1, 2, 5],
     }),

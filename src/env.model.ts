@@ -1,8 +1,11 @@
 export interface Env {
   PORT: number;
 
-  // NATS
+  // NATS (cliente hacia notification-ms, eventos fire-and-forget)
   NATS_SERVERS: string;
+
+  // gRPC (servidor, entrada síncrona desde api-gateway)
+  AUTH_GRPC_URL: string;
 
   // Database
   POSTGRES_HOST: string;
